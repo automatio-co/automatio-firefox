@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Automatio Sidebar",
+  "short_name": "Automatio",
+  "version": "1.0.0",
+  "description": "Ask an AI agent about the page or the text you selected, search the web and read pages as clean text, in the sidebar.",
+  "author": "Automatio",
+  "homepage_url": "https://github.com/automatio-co/automatio-firefox",
+  "minimum_chrome_version": "127",
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "permissions": ["contextMenus", "storage"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "Automatio", "default_popup": "panel.html#panel", "default_icon": { "16": "icons/16.png", "32": "icons/32.png", "64": "icons/64.png" } },
+  "sidebar_action": { "default_title": "Automatio", "default_panel": "panel.html", "default_icon": { "16": "icons/16.png", "32": "icons/32.png", "64": "icons/64.png" } },
+  "content_security_policy": { "extension_pages": "default-src 'self'; connect-src https://automatio.ai; img-src 'self'; object-src 'none'" }
+}

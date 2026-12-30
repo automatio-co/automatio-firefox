@@ -1,5 +1,7 @@
 "use strict";
 
+globalThis.browser ??= chrome; // Opera before 2026 knows only the second name
+
 const SERVICE = "https://automatio.ai/api/v1";
 const LOOK_AGAIN_MS = 3000;
 const KINDS = {
@@ -157,7 +159,7 @@ async function start(text, mine) {
     if (mine === turn) showResult(window.markdownToNodes(answer.data.content));
   } else {
     busy("Starting");
-    const { jobId } = await call("POST", "/agent", { goal: goalOf(text), idempotencyKey: `firefox-${crypto.randomUUID()}` });
+    const { jobId } = await call("POST", "/agent", { goal: goalOf(text), idempotencyKey: `sidebar-${crypto.randomUUID()}` });
     await browser.storage.local.set({ task: jobId });
     await follow(jobId, mine);
   }

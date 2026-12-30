@@ -3,6 +3,6 @@
   "description": "Tests of the Automatio sidebar for Firefox. The add-on itself is the folder addon/ and has no build step.",
   "license": "MIT",
   "type": "module",
-  "scripts": { "lint": "web-ext lint --source-dir addon --warnings-as-errors", "build": "web-ext build --source-dir addon --artifacts-dir dist --overwrite-dest", "test": "node --test tests/markdown.test.mjs", "test:firefox": "node tests/firefox.mjs" },
+  "scripts": { "lint": "web-ext lint --source-dir addon --warnings-as-errors", "build": "web-ext build --source-dir addon --artifacts-dir dist --overwrite-dest", "build:opera": "node opera/build.mjs", "test": "node --test tests/markdown.test.mjs", "test:firefox": "node tests/firefox.mjs", "test:opera": "node tests/opera.mjs" },
   "devDependencies": { "jsdom": "^27.0.0", "selenium-webdriver": "^4.38.0", "web-ext": "^9.0.0" }
 }

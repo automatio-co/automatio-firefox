@@ -2,6 +2,7 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body { margin: 0; padding: 12px; background: light-dark(#fff, #23222b); color: light-dark(#15141a, #fbfbfe); font: 14px/1.5 system-ui, sans-serif; }
+#panel:target { width: 400px; } /* the panel under a toolbar button, which has no width of its own */
 h1 { font-size: 17px; margin: 0 0 12px; }
 label { display: block; font-weight: 600; margin: 8px 0 4px; }
 p { margin: 8px 0; }
