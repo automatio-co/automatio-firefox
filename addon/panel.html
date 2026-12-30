@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Automatio</title>
+  <link rel="stylesheet" href="panel.css">
+  <script src="markdown.js" defer></script>
+  <script src="panel.js" defer></script>
+</head>
+<body>
+  <form id="key-page" hidden>
+    <h1>Connect Automatio</h1>
+    <label for="key">Your API key</label>
+    <input id="key" type="password" autocomplete="off" spellcheck="false">
+    <p>Make a key at <a href="https://automatio.ai/integrations?tab=api-keys" target="_blank" rel="noopener">automatio.ai/integrations</a>. Automatio is a paid service. A new account has free credits and needs no card.</p>
+    <p>The key is saved in this browser. What you ask, search or read goes to automatio.ai. A page or a selected text goes with it only when you choose it.</p>
+    <div class="row">
+      <button type="submit" class="main">Save key</button>
+      <button type="button" id="key-forget">Delete key</button>
+      <button type="button" id="key-back">Back</button>
+    </div>
+    <p id="key-problem" class="problem" role="alert"></p>
+  </form>
+
+  <main id="work-page" hidden>
+    <fieldset id="kinds">
+      <legend class="hidden-label">What to do</legend>
+      <label><input type="radio" name="kind" value="ask" checked> Ask</label>
+      <label><input type="radio" name="kind" value="search"> Search</label>
+      <label><input type="radio" name="kind" value="read"> Read page</label>
+    </fieldset>
+    <label for="text" id="text-label"></label>
+    <textarea id="text" rows="4"></textarea>
+    <div id="with" hidden>
+      <span id="with-text"></span>
+      <button type="button" id="with-remove" title="Do not send it" aria-label="Do not send it">×</button>
+    </div>
+    <div class="row">
+      <button type="button" id="run" class="main"></button>
+      <button type="button" id="stop" hidden>Stop waiting</button>
+      <button type="button" id="change-key" class="link">API key</button>
+    </div>
+    <p id="state" role="status"></p>
+    <p id="problem" class="problem" role="alert"></p>
+    <section id="result-page" hidden>
+      <div id="result"></div>
+      <button type="button" id="copy">Copy</button>
+    </section>
+  </main>
+</body>
+</html>
