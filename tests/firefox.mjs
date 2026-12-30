@@ -52,12 +52,12 @@ for (const file of ["manifest.json", "panel.js"]) {
 
 const UUID = "3d9c2b52-6a0e-4a53-9f0b-0c6f0e1f7a11";
 const options = new firefox.Options()
-	.addArguments("-remote-allow-system-access")
 	.setPreference("extensions.webextensions.uuids", JSON.stringify({ "sidebar@automatio.ai": UUID }))
 	.setPreference("browser.shell.checkDefaultBrowser", false)
 	.setPreference("dom.events.testing.asyncClipboard", true);
 if (process.env.FIREFOX) options.setBinary(process.env.FIREFOX);
-const driver = await new Builder().forBrowser("firefox").setFirefoxOptions(options).build();
+const driver = await new Builder().forBrowser("firefox").setFirefoxOptions(options)
+	.setFirefoxService(new firefox.ServiceBuilder(process.env.GECKODRIVER).addArguments("--allow-system-access")).build();
 const find = (selector) => driver.findElement(By.css(selector));
 const visible = async (selector, ms = 20_000) => { const node = await driver.wait(until.elementLocated(By.css(selector)), ms); await driver.wait(until.elementIsVisible(node), ms); return node; };
 const picture = (name) => { try { execFileSync("import", ["-window", "root", join(OUT, `${name}.png`)]); } catch (error) { console.log("no picture:", error.message); } };
