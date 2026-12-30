@@ -146,7 +146,8 @@ try {
 	assert.equal(calls.length, before, "a visit sends nothing");
 	await choose(await find("#a"), "Read this link in Automatio");
 	await wait("the sidebar", async () => (await sidebar()).includes("automatio"));
-	await wait("the read", async () => calls.at(-1).path === "/tools/web_read_url");
+	await wait("the read", async () => calls.length === before + 1);
+	assert.equal(calls.at(-1).path, "/tools/web_read_url");
 	assert.equal(calls.at(-1).body.url, `http://localhost:${PORT}/linked`);
 	await driver.sleep(1500);
 	picture("1-link");
