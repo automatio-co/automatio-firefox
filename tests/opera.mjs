@@ -81,6 +81,8 @@ const opera = spawn("opera", [...(process.env.OPERA_FLAGS?.split(" ") ?? []), "-
 try {
 	await until("Opera", async () => (await targets()).some((one) => GARDEN.test(one.url)), 40_000);
 	await wait(6000);
+	hand("mousemove", 1249, 100, "click", 1); // a bar of Opera asks for something at the first start
+	await wait(1000);
 	picture("0-start");
 	assert.equal(await panelOpen(), false);
 	const click = async (selector, button) => {
