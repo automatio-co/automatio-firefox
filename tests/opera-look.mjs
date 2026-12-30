@@ -9,9 +9,10 @@ manifest.background = { service_worker: "background.js" };
 delete manifest.sidebar_action.open_at_install;
 writeFileSync("/tmp/addon/manifest.json", JSON.stringify(manifest));
 writeFileSync("/tmp/addon/background.js", "self.look = () => ({ opr: typeof opr === 'undefined' ? null : Object.keys(opr), bar: typeof opr === 'undefined' ? null : Object.keys(opr.sidebarAction ?? {}), panel: Object.keys(chrome.sidePanel ?? {}), all: Object.keys(chrome) });");
-const opera = spawn("opera", ["--no-sandbox", "--user-data-dir=/tmp/profile", "--remote-debugging-port=9222", "--load-extension=/tmp/addon", "--no-first-run", "https://example.com"], { stdio: "inherit" });
+const opera = spawn("opera", ["--no-sandbox", "--user-data-dir=/tmp/profile", "--remote-debugging-port=9222", "--load-extension=/tmp/addon", "--no-first-run", "--disable-gpu", "https://example.com"], { stdio: "inherit" });
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
-await wait(15000);
+opera.on("exit", (code, signal) => console.log("opera ended", code, signal));
+for (const at of [6, 12, 20]) { await wait(6000); execSync(`import -window root out/at-${at}.png`); }
 const targets = await (await fetch("http://127.0.0.1:9222/json")).json();
 console.log(targets.map((one) => [one.type, one.title, one.url]));
 execSync("import -window root out/1.png");
