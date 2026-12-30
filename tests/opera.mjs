@@ -77,7 +77,7 @@ const GARDEN = /\/garden$/;
 const text = (selector) => run(PANEL, `document.querySelector(${JSON.stringify(selector)}).innerText`);
 const panelOpen = async () => (await targets()).some((one) => PANEL.test(one.url));
 
-const opera = spawn("opera", ["--no-sandbox", "--disable-gpu", `--user-data-dir=${mkdtempSync(join(tmpdir(), "opera-"))}`, `--remote-debugging-port=${DEBUG}`, `--load-extension=${copy}`, "--no-first-run", "--window-size=1280,800", "--window-position=0,0", `http://localhost:${PORT}/garden`], { stdio: "ignore" });
+const opera = spawn("opera", [...(process.env.OPERA_FLAGS?.split(" ") ?? []), "--disable-gpu", `--user-data-dir=${mkdtempSync(join(tmpdir(), "opera-"))}`, `--remote-debugging-port=${DEBUG}`, `--load-extension=${copy}`, "--no-first-run", "--window-size=1280,800", "--window-position=0,0", `http://localhost:${PORT}/garden`], { stdio: "ignore" });
 try {
 	await until("Opera", async () => (await targets()).some((one) => GARDEN.test(one.url)), 40_000);
 	await wait(6000);
@@ -128,6 +128,12 @@ try {
 	assert.equal(calls.filter((call) => call.path === "/agent").at(-1).body.goal, `Is that right?\n\nThe text I selected on http://localhost:${PORT}/garden:\n\nGarlic goes into the ground in October. It needs the cold of the winter to make cloves.`);
 	picture("5-text");
 	hand("key", "Escape");
+	await wait(800);
+
+	// The sidebar comes back with its answer
+	hand("mousemove", 28, 739, "click", 1);
+	await wait(1500);
+	picture("6-sidebar");
 	console.log("all ok");
 } catch (error) {
 	picture("failed");
