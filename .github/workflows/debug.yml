@@ -1,7 +1,7 @@
 name: debug
 on:
   push:
-    branches: [debug]
+    branches: [opera]
 jobs:
   opera:
     runs-on: ubuntu-latest
