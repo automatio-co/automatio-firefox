@@ -1,0 +1,23 @@
+name: debug
+on:
+  push:
+    branches: [debug]
+jobs:
+  opera:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - run: npm ci --ignore-scripts
+      - name: Opera
+        run: |
+          curl -fsSL https://deb.opera.com/archive.key | sudo gpg --dearmor -o /usr/share/keyrings/opera.gpg
+          echo "deb [signed-by=/usr/share/keyrings/opera.gpg] https://deb.opera.com/opera-stable/ stable non-free" | sudo tee /etc/apt/sources.list.d/opera.list
+          sudo apt-get update -q | tail -2
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -yq opera-stable x11-apps imagemagick xdotool | tail -3
+          opera --version
+      - run: xvfb-run -a -s "-screen 0 1280x800x24" node tests/opera-look.mjs || echo "exit $?"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with: { name: out, path: out }
