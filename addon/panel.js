@@ -202,8 +202,9 @@ async function copy() {
   setTimeout(() => (el("copy").textContent = "Copy"), 1500);
 }
 
-/** Takes what the person chose in the menu of a page, one time */
+/** Takes what the person chose in the menu of a page, one time. A panel nobody sees leaves it to the next one */
 async function takeChosen() {
+  if (document.hidden) return;
   const { chosen: next } = await browser.storage.session.get("chosen");
   if (!next) return;
   await browser.storage.session.remove("chosen");
@@ -236,6 +237,7 @@ el("text").addEventListener("keydown", (event) => {
   event.preventDefault();
   if (!el("run").disabled) run();
 });
+document.addEventListener("visibilitychange", takeChosen);
 browser.storage.session.onChanged.addListener((changes) => {
   if (changes.chosen?.newValue) takeChosen();
 });
