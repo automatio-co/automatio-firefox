@@ -212,6 +212,7 @@ async function takeChosen() {
     return;
   }
   chosen = next;
+  if (kind !== "ask") el("text").value = "";
   showKind("ask");
   el("text").focus();
 }

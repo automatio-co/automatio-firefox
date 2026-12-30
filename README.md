@@ -1,0 +1,43 @@
+# Automatio Sidebar for Firefox
+
+Ask an AI agent, search the web and read pages as clean text, in the sidebar of Firefox, next to the page you are on.
+
+![An answer next to the page it is about](store/1-ask.png)
+
+* **Ask**: an AI agent looks things up on the web and answers. You go on browsing while it works.
+* **Search**: the pages found for your words. Read one in the sidebar with one click.
+* **Read page**: the text of a page, without menus and ads.
+
+Open the sidebar with the button in the toolbar, or with the right mouse button:
+
+| On | Menu entry | What happens |
+|---|---|---|
+| a selected text | Ask Automatio about this text | the text waits under the question box until you ask |
+| a page | Ask Automatio about this page | the address of the page waits under the question box |
+| a link | Read this link in Automatio | the page behind the link opens as text in the sidebar |
+
+Example: select a paragraph, choose **Ask Automatio about this text**, type `Is this still true in 2026?` and press Enter.
+
+## What you need
+
+An account at [automatio.ai](https://automatio.ai). It is a paid service. A new account has free credits and needs no card. A search or a page costs 1 credit, the price of a question depends on the work. Make an API key at [automatio.ai/integrations](https://automatio.ai/integrations?tab=api-keys) and paste it in the sidebar.
+
+## Your data
+
+The add-on sends nothing while you browse. It has no access to the pages you open: its only permissions are `menus` and `storage`. What you type goes to automatio.ai with your key. A selected text or the address of a page goes with it only when you chose it in the menu, and you can take it off again before you ask. The key is saved in Firefox on your computer, not encrypted; **API key**, **Delete key** removes it. Terms of the service: [terms](https://automatio.ai/terms-of-service), [privacy](https://automatio.ai/privacy).
+
+An AI agent can be wrong. Check an answer before you use it.
+
+## Work on it
+
+The add-on is the folder `addon/`: plain files, no build step, no libraries.
+
+```sh
+npm ci
+npm run lint           # Mozilla's own checker
+npm test               # how an answer becomes a page
+npm run test:firefox   # works the add-on in a real Firefox, with a stand-in for the service
+npm run build          # dist/automatio_sidebar-<version>.zip
+```
+
+MIT license. Help: support@automatio.ai

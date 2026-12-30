@@ -164,8 +164,11 @@ try {
 	await driver.setContext(firefox.Context.CONTENT);
 	await driver.get(panel);
 	await visible("#work-page");
+	await pick("read");
+	await type("example.com");
 	await driver.executeScript(`return browser.storage.session.set({ chosen: { kind: "ask", page: "https://example.com/garden", selection: "Garlic goes into the ground in October.", at: 1 } })`);
 	await visible("#with");
+	assert.equal(await find("#text").getAttribute("value"), "", "an address is not left as the question");
 	await type("Is that right?");
 	await find("#run").click();
 	await visible("#result table", 30_000);
@@ -175,6 +178,23 @@ try {
 	await type("Alone");
 	await find("#run").click();
 	await wait("the last question", async () => calls.filter((call) => call.path === "/agent").at(-1).body.goal === "Alone");
+
+	// The pictures of the store: an answer next to the page it is about, and the pages of a search
+	for (const dark of [false, true]) {
+		await driver.setContext(firefox.Context.CHROME);
+		await driver.executeScript(`Services.prefs.setIntPref("layout.css.prefers-color-scheme.content-override", arguments[0] ? 0 : 1); Services.prefs.setIntPref("ui.systemUsesDarkTheme", arguments[0] ? 1 : 0); document.documentElement.removeAttribute("remotecontrol"); SidebarController.hide();`, dark);
+		await driver.setContext(firefox.Context.CONTENT);
+		await driver.get(panel);
+		await visible("#work-page");
+		await driver.executeScript(`return browser.storage.local.set({ task: "job-1" })`);
+		await driver.get(`http://localhost:${PORT}/garden`);
+		await driver.executeScript("getSelection().selectAllChildren(document.getElementById('p'))");
+		await choose(await find("#p"), "Ask Automatio about this text");
+		await driver.sleep(5000);
+		picture(dark ? "4-dark" : "3-light");
+	}
+	await driver.get(panel);
+	await visible("#work-page");
 
 	// Delete the key
 	await find("#change-key").click();
